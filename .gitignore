@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+
+# Local calibration tools and listening notes
+/test.py
+/docs/local/
