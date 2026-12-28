@@ -31,13 +31,19 @@ To try it for just this session, replace `install` with `trial`. If your speaker
 | `--interval MINUTES` | `20` | Pick an interval shorter than the standby delay. For 15-minute standby, try `--interval 10`. |
 | `--dbfs LEVEL` | `-16` | Use the quietest level that keeps both speakers awake. More negative is quieter. The range is −60 to −6 dBFS. |
 
-The install example starts quieter than the default. **Repeat the options you want to keep** when you go from `trial` to `install` or update the script.
+### Choosing a level
 
-You can change settings offline. This sets the timer to ping every 10 minutes at −24 dBFS.
+The install example starts at −30 dBFS. If your speakers still fall asleep, try raising the ping by 3 dB at a time, keeping the volume knob at your usual setting. Stop if you hear rattling or see excessive speaker movement.
+
+With a preamp turned far down, you may need a stronger ping. **At the same volume setting, −10 dBFS produces ten times the signal voltage of −30 dBFS.** Check which outputs can become the default before scheduling a stronger ping, especially if you use a USB switch.
+
+If you've tested −10 dBFS on your setup, you can save it as your timer setting offline.
 
 ```sh
-~/.local/bin/speaker-keepalive install --interval 10 --dbfs -24
+~/.local/bin/speaker-keepalive install --dbfs -10
 ```
+
+**Repeat the options you want to keep** when switching from `trial` to `install` or updating. Omitting `--dbfs` resets the timer level to −16 dBFS.
 
 ## Update or uninstall
 
